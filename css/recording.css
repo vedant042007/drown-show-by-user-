@@ -1,0 +1,12 @@
+/* recording.css - red record button, REC badge and the finished-video popup */
+/* Recording */
+#controls button.recording { color: #ff5a5a; border-color: #ff5a5a99; animation: recPulse 1.2s infinite; }
+@keyframes recPulse { 50% { background: #5a0a0a99; } }
+#recBadge { position: fixed; top: max(18px, calc(env(safe-area-inset-top) + 8px)); left: 12px; z-index: 6;
+            display: none; padding: 5px 11px; border-radius: 14px; font-size: 13px; letter-spacing: .1em;
+            background: #0008; color: #ff7a7a; border: 1px solid #ff5a5a66; }
+#recResult { position: fixed; inset: 0; z-index: 30; display: none; flex-direction: column; align-items: center;
+             justify-content: center; gap: 14px; padding: 20px; box-sizing: border-box;
+             background: #03040cf2; color: var(--gold); text-align: center; }
+#recResult video { max-width: min(92vw, 560px); max-height: 58vh; border-radius: 10px; background: #000; }
+#recResult a.pill, #recResult button.pill { text-decoration: none; }

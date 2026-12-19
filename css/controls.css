@@ -1,0 +1,6 @@
+/* controls.css - round buttons at the top right (pause, mute, restart, settings, record) */
+/* Round buttons (top right) */
+#controls { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 10px;
+            display: flex; gap: 8px; z-index: 5; opacity: 0; transition: opacity .4s; }
+#controls button { width: 42px; height: 42px; border-radius: 50%; font-size: 18px;
+                   border: 1px solid #ffffff33; background: #0008; color: var(--gold); }

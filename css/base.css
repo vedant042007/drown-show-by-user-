@@ -1,0 +1,22 @@
+/* ============================================================
+   base.css - colours (CSS variables), page, night sky + canvases, credit line.
+   Change the theme colour here: --gold is used for all text/buttons.
+   ============================================================ */
+:root {
+  --gold: #ffe2a8;          /* main text / button colour */
+  --sky-edge: #03040c;      /* page background */
+}
+
+html, body { margin: 0; height: 100%; background: var(--sky-edge); overflow: hidden;
+             font-family: system-ui, sans-serif; touch-action: manipulation; }
+
+/* The night sky and the 4 canvases stacked on top of each other */
+#stage { position: fixed; inset: 0;
+         background: radial-gradient(ellipse at 50% 45%, #0a0818 0%, #080718 40%, #22103a 100%); }
+#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#glowLayer { mix-blend-mode: screen; opacity: .85; filter: blur(5px); }
+
+/* "powered by" line at the bottom, always visible */
+#credit { position: fixed; left: 0; right: 0; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 20;
+          text-align: center; font-size: 12px; letter-spacing: .14em; color: var(--gold); opacity: .75;
+          text-shadow: 0 0 6px #000; pointer-events: none; }

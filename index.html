@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drone Show</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<!-- Styles: edit the files in /css -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/controls.css">
+<link rel="stylesheet" href="css/setup.css">
+<link rel="stylesheet" href="css/recording.css">
+</head>
+<body>
+
+<div id="stage">
+  <canvas id="droneLayer"></canvas>    <!-- drones -->
+  <canvas id="fireLayer"></canvas>     <!-- fireworks and stars -->
+  <canvas id="glowLayer"></canvas>     <!-- blurry copy = glow -->
+  <canvas id="skylineLayer"></canvas>  <!-- city silhouette -->
+</div>
+
+<div id="controls">
+  <button id="recButton" title="Record / stop">⏺</button>
+  <button id="pauseButton">❚❚</button>
+  <button id="muteButton">♪</button>
+  <button id="restartButton">↻</button>
+  <button id="settingsButton">⚙</button>
+</div>
+
+<div id="setup">
+  <h1>DRONE SHOW</h1>
+  <div class="field">
+    <span>1 · Photo</span>
+    <img id="photoPreview">
+    <label class="pill">Choose photo<input id="photoInput" type="file" accept="image/*" hidden></label>
+  </div>
+  <div class="field">
+    <span>2 · Name <i>(optional)</i></span>
+    <input id="nameInput" maxlength="24" placeholder="leave empty for no text">
+  </div>
+  <div class="field">
+    <span>3 · Song <i>(optional)</i></span>
+    <em id="songName"></em>
+    <div>
+      <label class="pill">Choose song<input id="songInput" type="file" accept="audio/*" hidden></label>
+      <button id="clearSongButton" class="pill" type="button">Remove song</button>
+    </div>
+  </div>
+  <div class="field">
+    <span>4 · Video <i>(optional)</i></span>
+    <label class="check"><input id="autoRecord" type="checkbox" checked> Auto-record the whole show (start → end), then offer download</label>
+  </div>
+  <button id="startButton">▶ START SHOW</button>
+  <small id="message"></small>
+</div>
+
+<audio id="music" loop></audio>
+<div id="recBadge">● REC <span id="recTime">0:00</span></div>
+<div id="recResult">
+  <h2 style="margin:0;font-weight:300;letter-spacing:.15em">YOUR RECORDING</h2>
+  <video id="recVideo" controls playsinline></video>
+  <div>
+    <a id="recDownload" class="pill">⬇ Download video</a>
+    <button id="recClose" class="pill" type="button">Close</button>
+  </div>
+</div>
+<div id="credit">powered by Vedant Rathor</div>
+
+<!-- Scripts: order matters (each file may use the ones above it). Edit the files in /js -->
+<script src="js/config.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/text-points.js"></script>
+<script src="js/photo-points.js"></script>
+<script src="js/fireworks.js"></script>
+<script src="js/show.js"></script>
+<script src="js/ui-setup.js"></script>
+<script src="js/recorder.js"></script>
+<script src="js/controls.js"></script>
+</body>
+</html>
